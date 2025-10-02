@@ -1,13 +1,36 @@
 #include <iostream>
 #include <string>
 
+
 #define STB_IMAGE_IMPLEMENTATION
 #include "third_party/stb/stb_image.h"
 
 void decode_steganography(int image_data[], int data_size, std::string key) {
-
+    
     int currentIndex = 1000;
+    int key_char_index = 0;
 
+   
+    while (true) {
+        char key_char = key[key_char_index % key.length()];
+        currentIndex += static_cast<int>(key_char);
+        
+        if (currentIndex >= data_size) {
+            break; 
+        }
+
+        int secret_value = image_data[currentIndex];
+
+        if (secret_value == 0) {
+            break;
+        }
+
+        std::cout << static_cast<char>(secret_value);
+
+        key_char_index++;
+    }
+}
+    
     // TODO: Implement the solve_steganography function.
     /**
      * Implement a loop to decrypt the message, starting from index 1000.
@@ -27,8 +50,6 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
-
-}
 
 
 // DO NOT EDIT THE MAIN FUNCTION
