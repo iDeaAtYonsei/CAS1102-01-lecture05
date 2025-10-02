@@ -4,7 +4,9 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "third_party/stb/stb_image.h"
 
-void decode_steganography(int image_data[], int data_size, std::string key) {
+using namespace std;
+
+void decode_steganography(int image_data[], int data_size, string key) {
 
     int currentIndex = 1000;
 
@@ -27,7 +29,33 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    int keyIndex = 0;         // key 문자열에서 현재 위치
 
+    while (true) {
+        // 현재 key 문자의 ASCII 값만큼 점프
+        int jump = (int)key[keyIndex % key.size()];
+        currentIndex += jump;
+
+        // 배열 범위 체크 (안 하면 segmentation fault 날 수 있음)
+        if (currentIndex < 0 || currentIndex >= data_size) {
+            cerr << "Error: Index out of bounds!" << endl;
+            break;
+        }
+
+        // 현재 위치에서 값 읽기
+        int value = image_data[currentIndex];
+
+        // 종료 조건
+        if (value == 0) {
+            break;
+        }
+
+        // 값 → 문자 변환해서 출력
+        cout << (char)value;
+
+        // key 인덱스 증가
+        keyIndex++;
+    }
 }
 
 
