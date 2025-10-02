@@ -3,10 +3,25 @@
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "third_party/stb/stb_image.h"
+using namespace std;
 
 void decode_steganography(int image_data[], int data_size, std::string key) {
 
-    int currentIndex = 1000;
+    int current_Index = 1000;
+    int key_index = 0;
+    while (true){
+        char key_char = key[key_index % key.length()];
+        int jump =  key_char;
+        current_Index += jump;
+        int x = image_data[current_Index];
+        if (x==0){
+            break;
+        }
+
+    char decode =  x ;
+    cout<<decode;
+    key_index++;
+}
 
     // TODO: Implement the solve_steganography function.
     /**
