@@ -5,9 +5,21 @@
 #include "third_party/stb/stb_image.h"
 
 void decode_steganography(int image_data[], int data_size, std::string key) {
+    if (key.empty()||data_size<=1000) return;
 
-    int currentIndex = 1000;
+    int current_Index = 1000;
+    int key_index =0;
+    while (current_Index < data_size) {
+        int jump = (int)key[key_index];
+        int secret_value = image_data[current_Index];
+        if (secret_value == 0) {
+            break;
+        }
 
+        std::cout << (char)secret_value;
+        current_Index = (current_Index + jump);
+        key_index = (key_index + 1) % key.length();
+    }
     // TODO: Implement the solve_steganography function.
     /**
      * Implement a loop to decrypt the message, starting from index 1000.

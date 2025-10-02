@@ -5,7 +5,7 @@
 # - 또는 project_root/stb_image.h 도 허용됩니다(자동 탐색).
 
 CXX      := clang++         # macOS 기본: clang++, 리눅스는 g++도 OK
-CXXFLAGS := -std=c++23 -O2 -Wall -Wextra -pedantic -Ithird_party/stb
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -pedantic -Ithird_party/stb
 LDFLAGS  := 
 TARGET   := main
 
