@@ -1,10 +1,10 @@
 # ========= Makefile (week5) =========
-# macOS/ë¦¬ëˆ…ìŠ¤ ê³µí†µ. í•™ìƒì€ ì¶”ê°€ ì„¤ì¹˜ ì—†ì´ `make`ë§Œ ì‹¤í–‰.
-# PNG ë¡œë”ëŠ” answer.cpp ì•ˆì—ì„œë§Œ stb_image.hë¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
-# - stb_image.h ìœ„ì¹˜: project_root/third_party/stb/stb_image.h (ê¶Œì¥)
-# - ë˜ëŠ” project_root/stb_image.h ë„ í—ˆìš©ë©ë‹ˆë‹¤(ìë™ íƒìƒ‰).
+# macOS/¸®´ª½º °øÅë. ÇĞ»ıÀº Ãß°¡ ¼³Ä¡ ¾øÀÌ `make`¸¸ ½ÇÇà.
+# PNG ·Î´õ´Â answer.cpp ¾È¿¡¼­¸¸ stb_image.h¸¦ »ç¿ëÇÕ´Ï´Ù.
+# - stb_image.h À§Ä¡: project_root/third_party/stb/stb_image.h (±ÇÀå)
+# - ¶Ç´Â project_root/stb_image.h µµ Çã¿ëµË´Ï´Ù(ÀÚµ¿ Å½»ö).
 
-CXX      := clang++         # macOS ê¸°ë³¸: clang++, ë¦¬ëˆ…ìŠ¤ëŠ” g++ë„ OK
+CXX      := g++         # macOS ±âº»: clang++, ¸®´ª½º´Â g++µµ OK
 CXXFLAGS := -std=c++23 -O2 -Wall -Wextra -pedantic -Ithird_party/stb
 LDFLAGS  := 
 TARGET   := main
@@ -12,7 +12,7 @@ TARGET   := main
 SRC := main.cpp
 OBJ := $(SRC:.cpp=.o)
 
-# ê¸°ë³¸ ë¹Œë“œ: release
+# ±âº» ºôµå: release
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
@@ -21,7 +21,7 @@ $(TARGET): $(OBJ)
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# í¸ì˜ íƒ€ê¹ƒ
+# ÆíÀÇ Å¸±ê
 .PHONY: run clean debug
 run: $(TARGET)
 	./$(TARGET)
