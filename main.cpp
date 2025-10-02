@@ -5,8 +5,7 @@
 #include "third_party/stb/stb_image.h"
 
 void decode_steganography(int image_data[], int data_size, std::string key) {
-
-    int currentIndex = 1000;
+    if (key.empty()) return;
 
     // TODO: Implement the solve_steganography function.
     /**
@@ -27,6 +26,22 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    long long idx = 1000;                    // 시작 인덱스 (문제 조건)
+    size_t kpos = 0;                         // key에서 현재 위치
+    while (idx >= 0 && idx < (long long)data_size) {
+        int val = image_data[(size_t)idx];   // 현재 위치의 픽셀 값(=문자 코드)
+
+        if (val == 0) break;                 // 0 만나면 종료
+        std::cout << static_cast<char>(val); // 문자로 출력
+
+        // 점프 간격: 현재 key 문자의 ASCII 값
+        int step = static_cast<unsigned char>(key[kpos]);
+        idx += step;
+
+        // key 반복
+        kpos = (kpos + 1) % key.size();
+    }
+
 
 }
 
