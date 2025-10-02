@@ -28,6 +28,19 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
 
+    int key_pos = 0;
+    int key_len = (int)key.size();
+
+    while (true) {
+        // 1) jump 먼저 (인코딩 규칙과 동일)
+        currentIndex = (currentIndex + (int)key[key_pos]) % data_size;
+        key_pos = (key_pos + 1) % key_len;
+
+        // 2) 그 위치에서 값 읽기
+        int value = image_data[currentIndex];
+        if (value == 0) break;           // 종료 조건
+        std::cout << (char)value;        // 디코딩된 문자 출력
+    }
 }
 
 
