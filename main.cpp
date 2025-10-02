@@ -4,9 +4,17 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "third_party/stb/stb_image.h"
 
-void decode_steganography(int image_data[], int data_size, std::string key) {
+#include "main.hpp"
 
-    int currentIndex = 1000;
+void decode_steganography(int image_data[], int data_size, const std::string& key) {
+
+    if (data_size <= 0) return;
+    if (key.empty()) { std::cout << "(empty key)\n"; return; }
+
+    int index = 1000;
+    std::string message;
+    const size_t key_len = key.size();
+    size_t ki = 0;
 
     // TODO: Implement the solve_steganography function.
     /**
@@ -28,6 +36,16 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
 
+    while (index >= 0 && index < data_size) {
+        int value = image_data[index];
+        if (value == 0) break;
+        message.push_back(static_cast<char>(value));
+        int jump = static_cast<unsigned char>(key[ki % key_len]);
+        index += jump;
+        ++ki;
+    }
+
+    std::cout << message << std::endl;
 }
 
 
@@ -37,12 +55,15 @@ int main() {
     int width, height, channels;
 
     unsigned char* img_data_char = stbi_load(image_path, &width, &height, &channels, 1);
+    if (!img_data_char) {
+        std::cerr << "Failed to load image: " << image_path << "\n";
+        return 1;
+    }
 
     int data_size = width * height;
-
     int* image_data_int = new int[data_size];
     for (int i = 0; i < data_size; ++i) {
-        image_data_int[i] = (int)img_data_char[i];
+        image_data_int[i] = static_cast<int>(img_data_char[i]);
     }
 
     stbi_image_free(img_data_char);
@@ -56,6 +77,5 @@ int main() {
     std::cout << "\n------------------------------------------" << std::endl;
 
     delete[] image_data_int;
-
     return 0;
 }

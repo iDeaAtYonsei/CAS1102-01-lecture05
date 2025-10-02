@@ -1,23 +1,28 @@
+CXX ?= c++
 
-CXX      := g++         # macOS 기본: clang++, 리눅스는 g++도 OK
-CXXFLAGS := -std=c++23 -O2 -Wall -Wextra -pedantic -Ithird_party/stb
-LDFLAGS  := 
+CXXVER := $(shell $(CXX) --version | head -n 1)
+ifeq ($(findstring Apple clang,$(CXXVER)),Apple clang)
+  STD := -std=c++2b
+else
+  STD := -std=c++23
+endif
+
+CXXFLAGS := $(STD) -O2 -Wall -Wextra -pedantic -Ithird_party/stb
+LDFLAGS  :=
 TARGET   := main
 
 SRC := main.cpp
 OBJ := $(SRC:.cpp=.o)
 
-# 기본 빌드: release
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJ) $(LDFLAGS)
 
-%.o: %.cpp
+main.o: main.cpp main.hpp third_party/stb/stb_image.h
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# 편의 타깃
-.PHONY: run clean debug
+.PHONY: run clean
 run: $(TARGET)
 	./$(TARGET)
 
