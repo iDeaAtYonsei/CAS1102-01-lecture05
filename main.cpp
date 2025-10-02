@@ -26,8 +26,19 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      * - Update your current index with the jump distance, then read the value from `image_data`.
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
+     *
      */
-
+    std::string data;
+    int i = 0;
+    while (image_data[currentIndex] != 0) {
+        if (currentIndex >= data_size) {
+            break;
+        }
+        currentIndex += (int)key[i % key.size()];
+        data += image_data[currentIndex];
+        i++;
+    }
+    std::cout << data;
 }
 
 
