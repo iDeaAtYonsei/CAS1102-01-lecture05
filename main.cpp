@@ -27,6 +27,25 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    std::string answer = "";
+    int i = 0;
+    int secretVal;
+
+    while (true){
+
+        currentIndex = (currentIndex + ((int)key[i] % data_size)) % data_size;
+        secretVal = image_data[currentIndex];
+
+        if (secretVal == 0){
+            break;
+        }
+
+        answer.push_back(char(secretVal));
+        i = (i + 1) % key.size();
+        }
+        
+    
+    std::cout << answer << std::endl;
 
 }
 
