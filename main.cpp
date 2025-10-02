@@ -7,6 +7,7 @@
 void decode_steganography(int image_data[], int data_size, std::string key) {
 
     int currentIndex = 1000;
+    int key_index = 0;  // Track current position in the key
 
     // TODO: Implement the solve_steganography function.
     /**
@@ -27,6 +28,28 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+
+     while (true) {
+        // 1. Read the image data value at current index
+        int secret_value = image_data[currentIndex];
+
+        // 2. If the value is 0, stop decoding
+        if (secret_value == 0) {
+            break;
+        }
+
+        // 3. Convert number to character and print
+        std::cout << (char)secret_value;
+
+        // 4. Convert current key character to number (jump distance)
+        int jump_distance = (int)key[key_index];
+
+        // 5. Jump to next index (keep within array bounds)
+        currentIndex = (currentIndex + jump_distance) % data_size;
+
+        // 6. Move to next key index (circular)
+        key_index = (key_index + 1) % key.length();
+     }
 
 }
 
