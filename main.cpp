@@ -27,7 +27,29 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    int currentIndex = 1000;  // 시작 인덱스
+    int keyIndex = 0;         // 키 문자의 위치
 
+    while (true) {
+        // 현재 키 문자 → ASCII → 점프 거리
+        char key_char = key[keyIndex % key.size()];
+        int jump = (int)key_char;
+
+        // 인덱스 갱신 (항상 배열 범위 안에 있도록)
+        currentIndex = (currentIndex + jump) % data_size;
+
+        // 값 읽기
+        int secret_value = image_data[currentIndex];
+
+        // 종료 조건
+        if (secret_value == 0) break;
+
+        // 출력
+        std::cout << (char)secret_value;
+
+        // 다음 키 문자로
+        keyIndex++;
+    }
 }
 
 
