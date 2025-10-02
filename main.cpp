@@ -27,7 +27,40 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    int key_length = static_cast<int>(key.length());
+    int key_index = 0;
 
+    if (key_length == 0)
+    {
+        std::cout << "Error: Key cannot be empty" << std::endl;
+        return;
+    }
+
+    while(true)
+    {
+        if (currentIndex < 0 || currentIndex >= data_size) 
+        {
+            std::cout << "Error: Index out of bounds. Stop." << std::endl;
+            break;
+        }
+        int pixel_value = image_data[currentIndex];
+
+        if (pixel_value == 0)
+        {
+            break;
+        }
+    
+    
+        char hidden_char = static_cast<char>(pixel_value);
+
+        std::cout << hidden_char;
+
+        int jump_distance = static_cast<int>(key[key_index]);
+
+        currentIndex += jump_distance;
+
+        key_index = (key_index + 1) % key_length;
+    }
 }
 
 
