@@ -7,6 +7,27 @@
 void decode_steganography(int image_data[], int data_size, std::string key) {
 
     int currentIndex = 1000;
+    int keyIndex = 0;
+    std::string message = "";
+
+    while(true){
+        
+            char keyChar = key[keyIndex % key.length()];
+            int jump = (int)keyChar;
+            currentIndex = (currentIndex + jump) % data_size;
+            int secretValue = image_data[currentIndex];
+            if (secretValue == 0) {
+                break;
+            }
+            message += (char)secretValue;
+            keyIndex++;
+            
+
+    }
+    std::cout << message << std::endl;
+    
+
+
 
     // TODO: Implement the solve_steganography function.
     /**
