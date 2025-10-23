@@ -8,6 +8,7 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
 
     int currentIndex = 1000;
 
+
     // TODO: Implement the solve_steganography function.
     /**
      * Implement a loop to decrypt the message, starting from index 1000.
@@ -27,7 +28,24 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    int keyIndex = 0;
 
+    std::string decoded_message = "";
+    
+    while (currentIndex < data_size) {
+        int jump = (int)key[keyIndex % key.length()]; 
+        currentIndex += jump;
+        
+        if (currentIndex >= data_size) break;
+        
+        int secret_value = image_data[currentIndex];
+
+        decoded_message += (char)secret_value;
+
+        keyIndex++;
+    }
+
+    std::cout << decoded_message;
 }
 
 
