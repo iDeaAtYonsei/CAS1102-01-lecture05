@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string>
-
+using namespace std;
 #define STB_IMAGE_IMPLEMENTATION
 #include "third_party/stb/stb_image.h"
 
@@ -27,7 +27,29 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
      *   Remember to always stay within the array bounds!
      * - If the value is 0, stop the loop. Otherwise, cast the value to a `char` and print it.
      */
+    int keyIndex = 0;    
+    while (currentIndex < data_size) {
+        // get jump distance from current key character
+        int jump = (int)key[keyIndex];
 
+        // move forward by jump distance, wrap with modulo
+        currentIndex = (currentIndex + jump) % data_size;
+
+        // read the secret value from image data
+        int secret_value = image_data[currentIndex];
+
+        // stop if we hit the end marker (0)
+        if (secret_value == 0) {
+            break;
+        }
+
+
+        // cast number to char and print
+        cout << (char)secret_value;
+
+        // move to next key character (wrap around key length)
+        keyIndex = (keyIndex + 1) % key.size();
+    }
 }
 
 
